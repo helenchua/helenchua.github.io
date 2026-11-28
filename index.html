@@ -1,77 +1,9 @@
-Conversation Log
-i want create a index,html in my github repositary
-
-I can help you create an index.html file and add it to your GitHub repository. To get started, let me know a few details:
-
-Which repository? Share the GitHub repository URL or owner/repo name—or, if it's already cloned on your computer, open that folder as your workspace (or share its path).
-What should index.html contain? For example:
-A basic HTML5 starter template
-A personal portfolio, landing page, or documentation page
-Specific text, layout, or styling you have in mind
-How would you like to add it? I can help clone/commit/push it using git or GitHub CLI (gh), or generate the index.html code for you to upload directly on GitHub.
-i dont know what should include in, i would like to do a stardew valley game handbook
-
-Running a quick syntax check on the generated index.html script before wrapping up.
-
-I created a self-contained Stardew Valley handbook at index.html. You can also set C:\Users\User\.gemini\antigravity\scratch\stardew-valley-handbook as your active workspace if you want to keep working on it here.
-
-What's included in index.html
-Starter Tips: Early-game essentials (TV channels, Beach Bridge repair, Backpack upgrades, Traveling Cart schedule, tool upgrade timing).
-Crops Guide: Searchable and filterable by season (Spring, Summer, Fall, Special) with growth times, seed prices, regrowth intervals, and tips.
-Villager Gifts: Searchable directory of villager birthdays and Loved gifts (including universal loves and key exceptions).
-Community Center Checklist: Interactive bundle checklist grouped by room (Crafts Room, Pantry, Fish Tank, Boiler Room, Bulletin Board, Vault) with progress saved in localStorage.
-Mining & Artisan: Floors 1–120 ore breakdown, Skull Cavern prep, Kegs vs. Preserves Jars, and Greenhouse/sprinkler tips.
-Festivals: Pelican Town festival calendar with dates, locations, and highlights.
-
-(Note: node is not installed in this environment, so I did not run an automated JavaScript syntax check; you can double-click index.html to preview it in your browser.)
-
-Next: Put it in your GitHub repository
-
-Share your GitHub repository URL (for example https://github.com/<username>/<repo>.git) if you want me to help push it via git, or you can upload it yourself:
-
-Via GitHub website: Open your repository on GitHub → Add file → Upload files → select index.html → Commit changes.
-Via git locally:
-powershell
-cd C:\Users\User\.gemini\antigravity\scratch\stardew-valley-handbook
-git init
-git add index.html
-git commit -m "Add Stardew Valley handbook index.html"
-git branch -M main
-git remote add origin https://github.com/<username>/<repo>.git
-git push -u origin main
-(Optional) To host it as a live webpage, go to your repo's Settings → Pages, set the source to Deploy from a branch (main / / (root)), and save.
-https://github.com/helenchua/github.io
-
-I cloned https://github.com/helenchua/github.io to C:\Users\User\.gemini\antigravity\scratch\github.io and noticed the repository already has an index.html (commit 356af8e, titled "Ching Yaw Hao").
-
-Before I modify the repo and try to push, please confirm:
-
-Replace or keep existing index.html?
-Replace the root index.html with the Stardew Valley handbook (stardew-valley-handbook/index.html), or
-Keep the current index.html and add the handbook in a subfolder (e.g., stardew-valley/index.html)?
-Git commit author & push access: Your local git user.name and user.email aren't set yet—let me know what name/email to use for the commit (or if you'd prefer to upload index.html directly on GitHub if push permissions aren't signed in here).
-replace
-
-I have committed the Stardew Valley handbook to main (7b707de) and started git push origin main to https://github.com/helenchua/github.io. Waiting for the push to finish (if a GitHub sign-in window appeared on your screen, please complete sign-in there).
-
-git push origin main is still running and waiting for GitHub authentication (no output has been printed yet).
-
-If a GitHub sign-in window appeared on your screen, please complete the sign-in there and the push will finish automatically.
-If no sign-in window appeared, you can push the ready commit yourself in PowerShell or upload the file on GitHub:
-PowerShell:
-powershell
-cd C:\Users\User\.gemini\antigravity\scratch\github.io
-git push origin main
-GitHub website: Open https://github.com/helenchua/github.io → Add file → Upload files → upload index.html → Commit changes.
-
-Let me know once you've signed in or pushed, or if you'd like me to cancel the background push task!
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stardew Valley Farmer's Handbook</title>
+  <title>星露谷物语 农夫手册</title>
   <style>
     :root {
       --bg-wood: #3b2314;
@@ -97,7 +29,7 @@ Let me know once you've signed in or pushed, or if you'd like me to cancel the b
 
     body {
       margin: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       color: var(--ink);
       background:
         repeating-linear-gradient(
@@ -120,3 +52,849 @@ Let me know once you've signed in or pushed, or if you'd like me to cancel the b
 
     /* Header / Book Cover Banner */
     .hero {
+      background: linear-gradient(180deg, #fdf3dc 0%, #f1dfb9 100%);
+      border: 4px solid var(--border-wood);
+      outline: 3px solid #2a170b;
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 24px var(--shadow), inset 0 0 0 2px #fff9ea;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #2b1806;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid #8a5e08;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      color: #462510;
+      text-shadow: 0 1px 0 #ffffff;
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 680px;
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    /* Navigation Bar */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(59, 35, 20, 0.94);
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border-wood);
+      box-shadow: 0 6px 16px var(--shadow);
+    }
+
+    .nav-btn {
+      background: var(--parchment);
+      color: var(--ink);
+      border: 2px solid var(--border-wood);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: #fff8e8;
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.active {
+      background: var(--gold);
+      color: #261404;
+      border-color: #8a5e08;
+    }
+
+    /* Main Panel */
+    .panel {
+      background: var(--parchment);
+      border: 4px solid var(--border-wood);
+      outline: 3px solid #2a170b;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 24px var(--shadow), inset 0 0 0 2px #fff8e6;
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid var(--parchment-dark);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #462510;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      padding: 9px 12px;
+      border: 2px solid var(--border-wood);
+      border-radius: 8px;
+      background: #fffdf6;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 2px solid var(--border-wood);
+      background: var(--parchment-card);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: #462510;
+      color: #fff8e8;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--parchment-card);
+      border: 2px solid #c9af82;
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 6px rgba(58, 35, 20, 0.08);
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      margin: 4px 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-spring { background: var(--spring); }
+    .tag-summer { background: var(--summer); }
+    .tag-fall { background: var(--fall); }
+    .tag-winter { background: var(--winter); }
+    .tag-special { background: var(--special); }
+
+    .meta-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      font-size: 0.88rem;
+    }
+
+    .meta-list li {
+      padding: 2px 0;
+    }
+
+    .meta-list strong {
+      color: var(--ink);
+    }
+
+    /* Checklist */
+    .bundle-progress {
+      font-weight: 700;
+      background: var(--parchment-dark);
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #b89866;
+      font-size: 0.9rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #fffdf6;
+      border: 1px solid #dcc49a;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .checklist-item input {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--spring);
+      cursor: pointer;
+    }
+
+    .checklist-item.done {
+      opacity: 0.72;
+      text-decoration: line-through;
+      background: #eef5e9;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--parchment-card);
+      border: 2px solid #c9af82;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2cfa9;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: var(--parchment-dark);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .tip-box {
+      background: #fff3cf;
+      border-left: 5px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 0.93rem;
+    }
+
+    .reset-btn {
+      background: #fff0ed;
+      color: #8f2d1b;
+      border: 2px solid #c46a58;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    footer {
+      text-align: center;
+      color: #ead8b1;
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .panel {
+        padding: 16px;
+      }
+      .nav-btn {
+        font-size: 0.82rem;
+        padding: 7px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-badge">鹈鹕镇口袋指南</div>
+      <h1>星露谷物语 农夫手册</h1>
+      <p>
+        季节作物、村民最爱礼物、社区中心收集包、节日活动与挖矿技巧的快速查询手册。
+      </p>
+    </header>
+
+    <nav class="nav-bar" aria-label="手册章节导航">
+      <button class="nav-btn active" data-tab="basics">新手提示</button>
+      <button class="nav-btn" data-tab="crops">作物指南</button>
+      <button class="nav-btn" data-tab="villagers">村民礼物</button>
+      <button class="nav-btn" data-tab="bundles">社区中心</button>
+      <button class="nav-btn" data-tab="mining">挖矿与加工</button>
+      <button class="nav-btn" data-tab="calendar">节日日历</button>
+    </nav>
+
+    <!-- STARTER TIPS -->
+    <section id="basics" class="panel active">
+      <div class="panel-header">
+        <h2>新手农夫入门提示</h2>
+      </div>
+
+      <div class="tip-box">
+        <strong>黄金法则：</strong>种地、采集或挖矿得到的东西，箱子里留 1–2 个。说不定哪天村民任务或社区中心收集包就要用到！
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3>每天早上看电视</h3>
+          <p>看《占卜》了解每日运气（挖矿很有用），周日看《酱料女王》学食谱（周三重播），还有《自给自足》的季节提示。</p>
+        </article>
+        <article class="card">
+          <h3>修好海滩木桥</h3>
+          <p>春天早点带 <strong>300 木材</strong>去海滩右侧的断桥。潮池里会刷珊瑚和海胆，前期轻松赚钱。</p>
+        </article>
+        <article class="card">
+          <h3>升级背包</h3>
+          <p>去皮埃尔杂货店解锁 <strong>24 格（2,000g）</strong>和 <strong>36 格（10,000g）</strong>。背包空间是提升体验最明显的升级之一。</p>
+        </article>
+        <article class="card">
+          <h3>注意时间和体力</h3>
+          <p>凌晨 2 点晕倒会掉钱，第二天还很疲惫。吃野葱（煤渣森林南侧）或鲑鱼莓（春 15–18 日）可以免费回体力。</p>
+        </article>
+        <article class="card">
+          <h3>留意旅行商贩</h3>
+          <p>每周<strong>周五和周日（6:00–20:00）</strong>出现在煤渣森林（玛妮牧场西侧）。能买到稀有收集包物品和稀有种子。</p>
+        </article>
+        <article class="card">
+          <h3>聪明升级工具</h3>
+          <p>在下雨前一天升级<strong>浇水壶</strong>（先看电视天气预报），这样克林特拿走工具时也不会耽误浇水。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CROPS GUIDE -->
+    <section id="crops" class="panel">
+      <div class="panel-header">
+        <h2>季节作物指南</h2>
+      </div>
+
+      <div class="controls">
+        <input
+          type="search"
+          id="cropSearch"
+          class="search-input"
+          placeholder="搜索作物（例如：草莓、杨桃、多次收获）..."
+          aria-label="搜索作物"
+        />
+        <div class="filter-group" id="cropFilters">
+          <button class="chip active" data-season="all">全部</button>
+          <button class="chip" data-season="spring">春季</button>
+          <button class="chip" data-season="summer">夏季</button>
+          <button class="chip" data-season="fall">秋季</button>
+          <button class="chip" data-season="special">特殊</button>
+        </div>
+      </div>
+
+      <div class="grid" id="cropGrid"></div>
+    </section>
+
+    <!-- VILLAGER GIFTS -->
+    <section id="villagers" class="panel">
+      <div class="panel-header">
+        <h2>村民生日与最爱礼物</h2>
+      </div>
+
+      <div class="tip-box">
+        <strong>生日加成：</strong>村民生日当天送最爱礼物，好感度是 <strong>8 倍</strong>！通用最爱包括<strong>五彩碎片</strong>（海莉除外）、<strong>兔子的脚</strong>（潘妮除外）、<strong>黄金南瓜</strong>、<strong>珍珠</strong>和<strong>魔法糖冰棍</strong>。
+      </div>
+
+      <div class="controls">
+        <input
+          type="search"
+          id="villagerSearch"
+          class="search-input"
+          placeholder="搜索村民或礼物（例如：阿比盖尔、紫水晶、冬季）..."
+          aria-label="搜索村民"
+        />
+      </div>
+
+      <div class="grid" id="villagerGrid"></div>
+    </section>
+
+    <!-- COMMUNITY CENTER -->
+    <section id="bundles" class="panel">
+      <div class="panel-header">
+        <h2>社区中心清单</h2>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <span class="bundle-progress" id="bundleProgress">0 / 0 已完成</span>
+          <button class="reset-btn" id="resetBundles">重置进度</button>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        进度会自动保存在浏览器里。完成整个房间即可解锁温室、矿车、公交车和采石场等重大升级！
+      </div>
+
+      <div class="grid" id="bundleGrid"></div>
+    </section>
+
+    <!-- MINING & ARTISAN -->
+    <section id="mining" class="panel">
+      <div class="panel-header">
+        <h2>挖矿与加工盈利指南</h2>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3>矿井（1–120 层）</h3>
+          <ul class="meta-list">
+            <li><strong>1–39 层：</strong>铜矿石、石英、地晶。</li>
+            <li><strong>40–79 层：</strong>铁矿石、冰晶、煤炭（小心尘雾精灵！）。</li>
+            <li><strong>80–120 层：</strong>金矿石、火焰石英、钻石。</li>
+            <li><strong>提示：</strong>每 5 层解锁一部电梯。</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>骷髅洞穴准备</h3>
+          <ul class="meta-list">
+            <li><strong>运气：</strong>挑紫星好运日或电视上说心情好的日子去。</li>
+            <li><strong>装备：</strong>银河剑（或最好的武器）、铱戒指。</li>
+            <li><strong>食物：</strong>辣鳗鱼（加运气/速度）、咖啡或三倍浓缩咖啡，金奶酪或沙拉回血。</li>
+            <li><strong>道具：</strong>炸弹和楼梯（周日找沙漠商人用翡翠换！）。</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>酒桶 vs 果酱罐</h3>
+          <ul class="meta-list">
+            <li><strong>酒桶（适合高价值水果）：</strong>上古水果、杨桃、甜瓜、菠萝 &rarr; 葡萄酒（3 倍基础价值）。啤酒花 &rarr; 淡啤酒；小麦 &rarr; 啤酒。</li>
+            <li><strong>果酱罐（周转更快）：</strong>适合蔬菜（南瓜、花椰菜）和多收作物（蓝莓、蔓越莓）。</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>温室与洒水器</h3>
+          <ul class="meta-list">
+            <li><strong>优质洒水器：</strong>浇灌周围 8 格（农耕 6 级解锁）。</li>
+            <li><strong>铱制洒水器：</strong>浇灌 24 格（5&times;5）。科罗布斯每周五卖一个，10,000g。</li>
+            <li><strong>温室提示：</strong>土壤外围的石头边缘可以种果树！</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- FESTIVALS -->
+    <section id="calendar" class="panel">
+      <div class="panel-header">
+        <h2>鹈鹕镇节日日历</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日期</th>
+              <th>节日</th>
+              <th>地点</th>
+              <th>重点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag tag-spring">春 13</span></td>
+              <td><strong>彩蛋节</strong></td>
+              <td>鹈鹕镇广场</td>
+              <td>在皮埃尔的摊位买<strong>草莓种子</strong>（100g），赢得寻蛋比赛拿草帽。</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-spring">春 24</span></td>
+              <td><strong>花舞节</strong></td>
+              <td>煤渣森林（西侧）</td>
+              <td>邀请 4 心以上的村民跳舞；买盆栽花食谱和水仙花。</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-summer">夏 11</span></td>
+              <td><strong>夏日宴会</strong></td>
+              <td>海滩</td>
+              <td>往汤里放一个高价值的金/铱物品（如金花椰菜、超级黄瓜、紫蘑菇）可获得好感度。</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-summer">夏 28</span></td>
+              <td><strong>月光水母节</strong></td>
+              <td>海滩（22:00）</td>
+              <td>夏末的宁静活动；先买海洋主题家具再和刘易斯说话。</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-fall">秋 16</span></td>
+              <td><strong>星露谷展览会</strong></td>
+              <td>鹈鹕镇广场</td>
+              <td>带 9 种不同的高品质展品参加评选换星币；买一颗<strong>星之果实</strong>（2,000 星币）！</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-fall">秋 27</span></td>
+              <td><strong>万圣节</strong></td>
+              <td>鹈鹕镇广场</td>
+              <td>走完鬼屋迷宫拿<strong>黄金南瓜</strong>（卖 2,500g，或作为通用最爱礼物）。</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-winter">冬 8</span></td>
+              <td><strong>冰节</strong></td>
+              <td>煤渣森林</td>
+              <td>冰钓比赛，赢了拿鱼具和海员帽。</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-winter">冬 15–17</span></td>
+              <td><strong>夜市</strong></td>
+              <td>海滩（17:00–2:00）</td>
+              <td>深海潜艇钓鱼、美人鱼船表演、魔法商店船，还有免费咖啡！</td>
+            </tr>
+            <tr>
+              <td><span class="tag tag-winter">冬 25</span></td>
+              <td><strong>冬星节</strong></td>
+              <td>鹈鹕镇广场</td>
+              <td>给指定的秘密送礼对象送最爱礼物，好感度 5 倍。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      星露谷物语农夫手册 &bull; 可离线使用，也适用于 GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const SEASON_LABELS = {
+      spring: "春季",
+      summer: "夏季",
+      fall: "秋季",
+      winter: "冬季",
+      special: "特殊"
+    };
+
+    const CROPS = [
+      { name: "防风草", season: "spring", days: "4 天", seedCost: "20g", regrow: "否", note: "春季最快的作物。留一个金品质的给优质作物收集包。" },
+      { name: "土豆", season: "spring", days: "6 天", seedCost: "50g", regrow: "否", note: "收获时有几率多结土豆。早春最赚钱的作物之一。" },
+      { name: "花椰菜", season: "spring", days: "12 天", seedCost: "80g", regrow: "否", note: "可以长成 3×3 的巨大作物。适合果酱罐，也能完成乔迪的任务。" },
+      { name: "草莓", season: "spring", days: "8 天", seedCost: "100g（彩蛋节）", regrow: "每 4 天", note: "春 13 之后立刻种下收益最高；也可以留到第二年第一天种。" },
+      { name: "青豆", season: "spring", days: "10 天", seedCost: "60g", regrow: "每 3 天", note: "需要支架（人不能穿过去）。春季作物收集包需要。" },
+      { name: "蓝莓", season: "summer", days: "13 天", seedCost: "80g", regrow: "每 4 天", note: "每次收获 3 颗蓝莓。夏天躺着赚钱就靠它。" },
+      { name: "甜瓜", season: "summer", days: "12 天", seedCost: "80g", regrow: "否", note: "可以长成巨大作物。潘妮最爱，放酒桶也很赚。" },
+      { name: "啤酒花", season: "summer", days: "11 天", seedCost: "60g", regrow: "每 1 天", note: "需要支架。做成淡啤酒利润极高。" },
+      { name: "杨桃", season: "summer", days: "13 天", seedCost: "400g（绿洲）", regrow: "否", note: "单次收获价值最高的作物。酿成葡萄酒赚翻。" },
+      { name: "玉米", season: "summer", days: "14 天", seedCost: "150g", regrow: "每 4 天", note: "夏天和秋天都能生长，换季不会死！" },
+      { name: "蔓越莓", season: "fall", days: "7 天", seedCost: "240g", regrow: "每 5 天", note: "每次收获 2 颗。秋天稳赚的主打作物。" },
+      { name: "南瓜", season: "fall", days: "13 天", seedCost: "100g", regrow: "否", note: "可以长成巨大作物。阿比盖尔最爱，也很适合果酱罐。" },
+      { name: "山药", season: "fall", days: "10 天", seedCost: "60g", regrow: "否", note: "秋季作物收集包需要，莱纳斯也最爱。" },
+      { name: "甜宝石莓", season: "fall", days: "24 天", seedCost: "1,000g（旅行商贩）", regrow: "否", note: "由稀有种子种出。送给秘密森林的古老卡诺丽拿星之果实。" },
+      { name: "上古水果", season: "special", days: "28 天", seedCost: "远古种子遗物", regrow: "每 7 天", note: "春到秋都能长，放进温室永不枯死。长期酿酒最佳作物。" }
+    ];
+
+    const VILLAGERS = [
+      { name: "阿比盖尔", season: "fall", birthday: "秋 13", loves: "紫水晶、南瓜、辣鳗鱼、巧克力蛋糕、黑莓酥" },
+      { name: "亚历克斯", season: "summer", birthday: "夏 13", loves: "全能早餐、鲑鱼晚餐" },
+      { name: "艾利欧特", season: "fall", birthday: "秋 5", loves: "蟹肉饼、鸭羽毛、龙虾、石榴、泰式椰奶汤" },
+      { name: "艾米丽", season: "spring", birthday: "春 27", loves: "紫水晶、海蓝宝石、布料、绿宝石、翡翠、红宝石、黄宝石、羊毛" },
+      { name: "海莉", season: "spring", birthday: "春 14", loves: "椰子、水果沙拉、粉红蛋糕、向日葵（讨厌五彩碎片！）" },
+      { name: "哈维", season: "winter", birthday: "冬 14", loves: "咖啡、腌菜、超级大餐、松露油、葡萄酒" },
+      { name: "莉亚", season: "winter", birthday: "冬 23", loves: "山羊奶酪、沙拉、罂粟籽松饼、炒菜、松露、葡萄酒" },
+      { name: "玛鲁", season: "summer", birthday: "夏 10", loves: "电池组、花椰菜、钻石、金锭、铱锭、草莓" },
+      { name: "潘妮", season: "fall", birthday: "秋 2", loves: "钻石、绿宝石、甜瓜、罂粟、沙鱼、泰式椰奶汤（讨厌兔子的脚！）" },
+      { name: "山姆", season: "summer", birthday: "夏 17", loves: "仙人掌果、枫糖棒、披萨、虎眼石" },
+      { name: "塞巴斯蒂安", season: "winter", birthday: "冬 10", loves: "冰晶、黑曜石、南瓜汤、生鱼片、虚空蛋" },
+      { name: "谢恩", season: "spring", birthday: "春 20", loves: "啤酒、辣椒、辣椒小食、披萨" },
+      { name: "莱纳斯", season: "winter", birthday: "冬 3", loves: "蓝莓挞、仙人掌果、椰子、海鲜大餐、山药" },
+      { name: "罗宾", season: "fall", birthday: "秋 21", loves: "山羊奶酪、桃子、意大利面" },
+      { name: "克林特", season: "winter", birthday: "冬 26", loves: "紫水晶、海蓝宝石、绿宝石、金锭、铱锭、万能晶石、红宝石" },
+      { name: "巫师", season: "winter", birthday: "冬 17", loves: "紫蘑菇、太阳精华、超级黄瓜、虚空精华" }
+    ];
+
+    const BUNDLE_ROOMS = [
+      {
+        room: "工艺室",
+        reward: "修好通往采石场的桥",
+        bundles: [
+          "春季采集（野葱、水仙花、韭葱、蒲公英）",
+          "夏季采集（葡萄、香料莓、甜豌豆）",
+          "秋季采集（普通蘑菇、野李子、榛子、黑莓）",
+          "冬季采集（冬根、水晶果、冬山药、雪莲花）",
+          "建筑（99 木材 ×2、99 石头、10 硬木）",
+          "珍稀采集（5 选：椰子、仙人掌果、洞穴胡萝卜、红/紫蘑菇、枫糖浆、橡树树脂、松焦油、羊肚菌）"
+        ]
+      },
+      {
+        room: "储藏室",
+        reward: "修复温室",
+        bundles: [
+          "春季作物（防风草、青豆、花椰菜、土豆）",
+          "夏季作物（番茄、辣椒、蓝莓、甜瓜）",
+          "秋季作物（玉米、茄子、南瓜、山药）",
+          "优质作物（选 3 组，每组 5 个金品质：防风草、甜瓜、南瓜、玉米）",
+          "动物收集包（5 选：大瓶牛奶、大鸡蛋[白/棕]、大瓶羊奶、羊毛、鸭蛋）",
+          "工匠收集包（6 选：松露油、布料、山羊奶酪、奶酪、蜂蜜、果酱、苹果、杏子、橙子、桃子、石榴、樱桃）"
+        ]
+      },
+      {
+        room: "鱼缸",
+        reward: "移走闪光巨石（开启淘盘）",
+        bundles: [
+          "河流鱼（太阳鱼、鲶鱼、鲢鱼、虎纹鳟鱼）",
+          "湖泊鱼（大嘴鲈鱼、鲤鱼、杜父鱼、鲟鱼）",
+          "海洋鱼（沙丁鱼、金枪鱼、红鲷鱼、罗非鱼）",
+          "夜间钓鱼（梭鲈、鳊鱼、鳗鱼）",
+          "蟹笼（5 选：龙虾、小龙虾、螃蟹、鸟蛤、贻贝、虾、蜗牛、玉黍螺、牡蛎、蛤蜊）",
+          "特色鱼（河豚、幽灵鱼、沙鱼、木头鱼）"
+        ]
+      },
+      {
+        room: "锅炉房",
+        reward: "修好矿车（快速传送）",
+        bundles: [
+          "铁匠收集包（铜锭、铁锭、金锭）",
+          "地质学家收集包（石英、地晶、冰晶、火焰石英）",
+          "冒险家收集包（2 选：99 史莱姆、10 蝙蝠翅膀、太阳精华、虚空精华）"
+        ]
+      },
+      {
+        room: "公告板",
+        reward: "与不可攻略村民好感 +2 心",
+        bundles: [
+          "厨师收集包（枫糖浆、蕨菜、松露、罂粟、寿司卷、煎蛋）",
+          "染料收集包（红蘑菇、海胆、向日葵、鸭羽毛、海蓝宝石、红卷心菜）",
+          "实地调查收集包（紫蘑菇、鹦鹉螺壳、圆头鱼、冰冻晶石）",
+          "饲料收集包（10 小麦、10 干草、3 苹果）",
+          "附魔师收集包（橡树树脂、葡萄酒、兔子的脚、石榴）"
+        ]
+      },
+      {
+        room: "保险库",
+        reward: "修好开往卡利科沙漠的公交车",
+        bundles: [
+          "2,500g 收集包",
+          "5,000g 收集包",
+          "10,000g 收集包",
+          "25,000g 收集包"
+        ]
+      }
+    ];
+
+    // 标签页切换
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const panels = document.querySelectorAll(".panel");
+
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navButtons.forEach((b) => b.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // 作物渲染与筛选
+    let activeSeason = "all";
+    const cropSearch = document.getElementById("cropSearch");
+    const cropGrid = document.getElementById("cropGrid");
+
+    function renderCrops() {
+      const query = cropSearch.value.trim().toLowerCase();
+      const filtered = CROPS.filter((crop) => {
+        const matchesSeason = activeSeason === "all" || crop.season === activeSeason;
+        const text = `${crop.name} ${SEASON_LABELS[crop.season]} ${crop.regrow} ${crop.note}`.toLowerCase();
+        return matchesSeason && text.includes(query);
+      });
+
+      if (!filtered.length) {
+        cropGrid.innerHTML = `<p>没有找到匹配的作物。</p>`;
+        return;
+      }
+
+      cropGrid.innerHTML = filtered
+        .map(
+          (crop) => `
+          <article class="card">
+            <h3>
+              <span>${crop.name}</span>
+              <span class="tag tag-${crop.season}">${SEASON_LABELS[crop.season]}</span>
+            </h3>
+            <ul class="meta-list">
+              <li><strong>生长：</strong> ${crop.days}</li>
+              <li><strong>种子价格：</strong> ${crop.seedCost}</li>
+              <li><strong>重复收获：</strong> ${crop.regrow}</li>
+            </ul>
+            <p style="margin-top:8px;">${crop.note}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    document.getElementById("cropFilters").addEventListener("click", (e) => {
+      if (!e.target.matches(".chip")) return;
+      document.querySelectorAll("#cropFilters .chip").forEach((c) => c.classList.remove("active"));
+      e.target.classList.add("active");
+      activeSeason = e.target.dataset.season;
+      renderCrops();
+    });
+
+    cropSearch.addEventListener("input", renderCrops);
+
+    // 村民渲染与搜索
+    const villagerSearch = document.getElementById("villagerSearch");
+    const villagerGrid = document.getElementById("villagerGrid");
+
+    function renderVillagers() {
+      const query = villagerSearch.value.trim().toLowerCase();
+      const filtered = VILLAGERS.filter((v) =>
+        `${v.name} ${v.birthday} ${SEASON_LABELS[v.season]} ${v.loves}`.toLowerCase().includes(query)
+      );
+
+      if (!filtered.length) {
+        villagerGrid.innerHTML = `<p>没有找到匹配的村民。</p>`;
+        return;
+      }
+
+      villagerGrid.innerHTML = filtered
+        .map(
+          (v) => `
+          <article class="card">
+            <h3>
+              <span>${v.name}</span>
+              <span class="tag tag-${v.season}">${v.birthday}</span>
+            </h3>
+            <p><strong>最爱礼物：</strong> ${v.loves}</p>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    villagerSearch.addEventListener("input", renderVillagers);
+
+    // 社区中心清单（保存在浏览器本地）
+    const STORAGE_KEY = "sdv_handbook_bundles_v1";
+    const bundleGrid = document.getElementById("bundleGrid");
+    const bundleProgress = document.getElementById("bundleProgress");
+
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveProgress(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+
+    function renderBundles() {
+      const saved = loadProgress();
+      let total = 0;
+      let completed = 0;
+
+      bundleGrid.innerHTML = BUNDLE_ROOMS.map((roomObj, rIdx) => {
+        const itemsHtml = roomObj.bundles
+          .map((label, bIdx) => {
+            const id = `r${rIdx}_b${bIdx}`;
+            total += 1;
+            const checked = Boolean(saved[id]);
+            if (checked) completed += 1;
+
+            return `
+              <label class="checklist-item ${checked ? "done" : ""}">
+                <input type="checkbox" data-bundle-id="${id}" ${checked ? "checked" : ""} />
+                <span>${label}</span>
+              </label>
+            `;
+          })
+          .join("");
+
+        return `
+          <article class="card">
+            <h3>${roomObj.room}</h3>
+            <p style="margin-bottom:10px;"><strong>奖励：</strong> ${roomObj.reward}</p>
+            ${itemsHtml}
+          </article>
+        `;
+      }).join("");
+
+      bundleProgress.textContent = `${completed} / ${total} 个收集包已完成`;
+    }
+
+    bundleGrid.addEventListener("change", (e) => {
+      if (!e.target.matches("input[data-bundle-id]")) return;
+      const saved = loadProgress();
+      saved[e.target.dataset.bundleId] = e.target.checked;
+      saveProgress(saved);
+      renderBundles();
+    });
+
+    document.getElementById("resetBundles").addEventListener("click", () => {
+      saveProgress({});
+      renderBundles();
+    });
+
+    // 首次渲染
+    renderCrops();
+    renderVillagers();
+    renderBundles();
+  </script>
+</body>
+</html>
